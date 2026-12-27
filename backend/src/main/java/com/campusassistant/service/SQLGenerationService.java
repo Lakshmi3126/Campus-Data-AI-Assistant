@@ -117,6 +117,25 @@ public class SQLGenerationService {
     }
 
 
+        // Count students in each department.
+        if (lower.contains("department")
+                && (lower.contains("how many") || lower.contains("count"))
+                && (lower.contains("each") || lower.contains("every")
+                    || lower.contains("per") || lower.contains("department-wise"))) {
+            String sql = "SELECT d.department_name, d.department_code, "
+                    + "COUNT(s.student_id) AS student_count "
+                    + "FROM departments d "
+                    + "LEFT JOIN students s ON d.department_id = s.department_id "
+                    + "GROUP BY d.department_id, d.department_name, d.department_code "
+                    + "ORDER BY student_count DESC";
+            return new OpenAIStructuredResponse(
+                    sql,
+                    "Counts students in each department, including departments with no students."
+                            + fallbackNotice,
+                    "SELECT"
+            );
+        }
+
         // 2. Department-specific students (e.g., "Show all students belonging to the CSE department")
         String deptCode = extractDeptCode(lower);
         if (deptCode != null && (lower.contains("student") || lower.contains("belonging") || lower.contains("list"))) {
@@ -265,12 +284,13 @@ public class SQLGenerationService {
     }
 
     private String extractDeptCode(String query) {
-        if (query.contains("cse") || query.contains("computer")) return "CSE";
-        if (query.contains("ise") || query.contains("information")) return "ISE";
-        if (query.contains("ece") || query.contains("electronic")) return "ECE";
-        if (query.contains("ai") || query.contains("data science")) return "AI_DS";
-        if (query.contains("mech") || query.contains("mechanical")) return "MECH";
-        if (query.contains("civil")) return "CIVIL";
+        // Match the actual department codes in this project's departments table.
+        if (query.contains("cse") || query.contains("computer")) return "CS";
+        if (query.contains("ise") || query.contains("information")) return "IS";
+        if (query.contains("ece") || query.contains("electronic")) return "EC";
+        if (query.matches("(?s).*\\bai\\b.*") || query.contains("data science")) return "AI";
+        if (query.contains("mech") || query.contains("mechanical")) return "ME";
+        if (query.contains("civil")) return "CV";
         return null;
     }
 
