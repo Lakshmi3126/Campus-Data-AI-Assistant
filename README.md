@@ -249,13 +249,3 @@ http://localhost:5173
 - More database integration options.
 - Improved monitoring and performance optimization.
 
-## 👩‍💻 Author
-
-**Lakshmi S.**
-
-- GitHub: [@Lakshmi3126](https://github.com/Lakshmi3126)
-- Project: [Campus Data AI Assistant](https://github.com/Lakshmi3126/Campus-Data-AI-Assistant)
-
----
-
-⭐ If you find this project interesting, consider giving the repository a star!
